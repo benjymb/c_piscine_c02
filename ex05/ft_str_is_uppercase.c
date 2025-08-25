@@ -6,22 +6,22 @@
 /*   By: bmalca-b <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 15:36:31 by bmalca-b          #+#    #+#             */
-/*   Updated: 2025/08/20 15:39:50 by bmalca-b         ###   ########.fr       */
+/*   Updated: 2025/08/25 12:51:57 by bmalca-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	is_lower(char c)
+int	is_upper(char c)
 {
 	int	i;
 
-	if (c <= 'z' && c >= 'a')
+	if (c <= 'Z' && c >= 'A')
 		i = 1;
 	else
 		i = 0;
 	return (i);
 }
 
-int	ft_str_is_lowercase(char *str)
+int	ft_str_is_uppercase(char *str)
 {
 	int	response;
 	int	i;
@@ -30,7 +30,7 @@ int	ft_str_is_lowercase(char *str)
 	response = 1;
 	while (str[i] != '\0' && response == 1)
 	{
-		response = is_lower(str[i]);
+		response = is_upper(str[i]);
 		i++;
 	}
 	return (response);
@@ -40,12 +40,12 @@ int	ft_str_is_lowercase(char *str)
 int	main(void)
 {
 	char str1[] = "ansshhdndkedmcc";
-	char str2[] = "ThisIsAGoodString";
+	char str2[] = "TIAGS";
 	int	response = 0;
-	response = ft_str_is_lowercase(&str1[0]);
+	response = ft_str_is_uppercase(&str1[0]);
 	char out;
 	out = response + '0';
-	response = ft_str_is_lowercase(&str2[0]);
+	response = ft_str_is_uppercase(&str2[0]);
 	write(1, &out, 1);
 	out = response + '0';
 	write(1, &out, 1);
